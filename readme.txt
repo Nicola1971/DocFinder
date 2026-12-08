@@ -6,17 +6,17 @@
         Ajax powered search and replace for the manager.
 
   Version:
-        1.8.2
+        1.8.3
 
   Created by:
 	    Bogdan Günther (http://www.medianotions.de - bg@medianotions.de)
 
-  Updated by: Nicola1971 https://github.com/Nicola1971/
+
 ----------------------------------------------------------------
 :: Description
 ----------------------------------------------------------------
 
-	At some point big EVO sites are difficult to handle with 
+	At some point big MODx sites are difficult to handle with 
 	the document tree in the manager. Or you just want to check 
 	all the documents of your site containing a specific text?
 
@@ -31,10 +31,44 @@
   GNU General Public License (GPL - http://www.gnu.org/copyleft/gpl.html)
 
 
+-----------------------------------------------------------------
+:: Installation:
+-----------------------------------------------------------------
+
+	1. Copy the folder docfinder to /assets/modules/.
+
+	2. Open the Modules > Manage Modules in the manager.
+
+	3. Create a new module called Doc Finder 1.8.3.
+
+	4. Insert 
+		
+			include(MODX_BASE_PATH . 'assets/modules/docfinder/docfinder.module.php');
+		
+		as module code.
+
+	5. Save the new Doc Finder module.
+
+	6. Reload the manager to make Doc Finder appear in the modules section.
+
+
+----------------------------------------------------------------
+:: Live demo:
+----------------------------------------------------------------
+
+	Try the life demo at trymodx.com:
+
+	URL:   http://docfinder.trymodx.com/manager/
+	Login: demo_user / demo_user
+ 
 
 ---------------------------------------------------------------
 :: Changelog:
 ---------------------------------------------------------------
+
+	08-Dec-26 (1.8.3) by Nicola1971
+	- Edit and info links open in a new manager tab (target="main"):
+	  the search results are kept
 
 	18-Nov-26 (1.8.2) by Nicola1971
 	- Help icons and tooltips as in the Evolution 1.4 manager
@@ -66,10 +100,10 @@
 		-- Translateable
 
 	05-March-14 (1.6.1)
-		-- Evolution package format
+		-- MODX Evolution package format
 
 	08-April-10 (1.6)
-		-- Updated appearance for Evolution
+		-- Updated appearance for MODx Evolution
 		-- Updated and bugfixed calendar funtions. (Contribution by goldsky) 
 
 	22-January-09 (1.5.2)
