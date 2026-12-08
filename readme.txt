@@ -76,12 +76,14 @@
 	- Date picker requested through the module: Evolution 3 forbids PHP
 	  files under assets/; js/vlaCal.v2/inc/*.php can no longer be called
 	  directly
-	- Edit and info links open in a new manager tab (target="main"):
-	  the search results are kept
 	- Fix: "replaced with" was always shown after a search (the script
 	  that hides it was never run)
 	- CSS and JavaScript files loaded with ?v=<version>: after an update the
 	  browser does not keep using the old files
+
+	08-Dec-26 (1.8.3) by Nicola1971
+	- Edit and info links open in a new manager tab (target="main"):
+	  the search results are kept
 
 	18-Nov-26 (1.8.2) by Nicola1971
 	- Help icons and tooltips as in the Evolution 1.4 manager
