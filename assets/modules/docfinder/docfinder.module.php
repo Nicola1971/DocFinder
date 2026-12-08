@@ -7,7 +7,7 @@
 //         Ajax powered search and replace for the manager.
 //
 //   Version:
-//         1.8.3
+//         1.9
 //
 //   Created by:
 // 	    Bogdan Günther (http://www.medianotions.de - bg@medianotions.de)
@@ -25,7 +25,7 @@ if (!defined('IN_MANAGER_MODE') || IN_MANAGER_MODE != 'true') {
     die('<h1>ERROR:</h1><p>Please use the MODx Content Manager instead of accessing this file directly.</p>');
 }
 
-global $modx, $_style;
+global $modx;
 
 // set customtv (base) path
 define('DF_PATH', str_replace(MODX_BASE_PATH, '', str_replace('\\', '/', realpath(dirname(__FILE__)))) . '/');
@@ -38,6 +38,19 @@ if (!class_exists('newChunkie')) {
 $_lang = array();
 include(DF_BASE_PATH . 'lang/english.php');
 $df_manager_language = isset($modx->config['manager_language']) ? preg_replace('/[^a-zA-Z0-9_\-]/', '', $modx->config['manager_language']) : '';
+// Evolution 3 uses language codes (it, en, de...) instead of the 1.x names (italian, english...)
+$df_language_codes = array(
+    'en' => 'english',
+    'it' => 'italian',
+    'de' => 'german',
+    'fi' => 'finnish',
+    'ja' => 'japanese-utf8',
+    'nl' => 'nederlands-utf8',
+    'ru' => 'russian-UTF8',
+);
+if (isset($df_language_codes[strtolower($df_manager_language)])) {
+    $df_manager_language = $df_language_codes[strtolower($df_manager_language)];
+}
 if ($df_manager_language != '' && file_exists(DF_BASE_PATH . 'lang/' . $df_manager_language . '.php')) {
     include(DF_BASE_PATH . 'lang/' . $df_manager_language . '.php');
 }
@@ -48,15 +61,43 @@ if ($df_manager_language != '' && file_exists(DF_BASE_PATH . 'lang/' . $df_manag
 // the module now uses the same timezone as the rest of the manager)
 
 $options = array();
-$options['moduleversion'] = '1.8.3';
+$options['moduleversion'] = '1.9';
 $options['theme'] = isset($modx->config['manager_theme']) ? $modx->config['manager_theme'] : '';
 $options['modx_charset'] = isset($modx->config['modx_charset']) ? $modx->config['modx_charset'] : 'UTF-8';
 $options['dir'] = (isset($modx->config['manager_direction']) && $modx->config['manager_direction'] == 'rtl' ? 'rtl' : 'ltr');
 $options['module_id'] = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $options['module_url'] = DF_PATH;
 
+// Evolution 3.5.8+ rejects every request to the module (a=112), GET included, without the
+// manager CSRF token: it is added to the module URLs and posted with the search form.
+// Evolution 1.x has no csrf_token(), so nothing is added there.
+$df_token = function_exists('csrf_token') ? (string)csrf_token() : '';
+$options['csrf_token'] = htmlspecialchars($df_token, ENT_QUOTES, 'UTF-8');
+$options['csrf_query'] = ($df_token !== '') ? '&amp;_token=' . rawurlencode($df_token) : '';
+$options['csrf_field'] = ($df_token !== '') ? '<input type="hidden" name="_token" value="' . $options['csrf_token'] . '"/>' : '';
+
 // language code for the <html lang> attribute (set by the manager, e.g. "it")
-$options['lang'] = (isset($GLOBALS['modx_lang_attribute']) && preg_match('/^[a-zA-Z\-]{2,10}$/', $GLOBALS['modx_lang_attribute'])) ? $GLOBALS['modx_lang_attribute'] : 'en';
+// (Evolution 1.x: global $modx_lang_attribute; Evolution 3: the lang_code setting)
+$df_lang_attribute = isset($GLOBALS['modx_lang_attribute']) ? (string)$GLOBALS['modx_lang_attribute'] : (isset($modx->config['lang_code']) ? (string)$modx->config['lang_code'] : '');
+$options['lang'] = preg_match('/^[a-zA-Z\-]{2,10}$/', $df_lang_attribute) ? $df_lang_attribute : 'en';
+
+// Icons: Font Awesome 4.7 classes, loaded by the manager theme in Evolution 1.4 and 3.x.
+// The $_style keys of the manager are not used any more: in Evolution 3 $_style is not a
+// global and most of the old keys (icons_save, icons_information...) no longer exist.
+$df_icons = array(
+    'tooltip' => 'fa fa-question-circle',
+    'reload' => 'fa fa-refresh',
+    'close' => 'fa fa-times-circle',
+    'search' => 'fa fa-search',
+    'replace' => 'fa fa-exchange',
+    'clear' => 'fa fa-times',
+    'cancel' => 'fa fa-ban',
+    'edit' => 'fa fa-edit',
+    'info' => 'fa fa-info-circle',
+    'preview' => 'fa fa-eye',
+    'folder' => 'fa fa-folder',
+    'page' => 'fa fa-file-o',
+);
 
 // texts for js/functions.js and the date picker, written in the page as a JSON object (df_lang)
 $df_js_lang = array('cal_lang' => ($df_manager_language != '' && file_exists(DF_BASE_PATH . 'lang/' . $df_manager_language . '.php')) ? $df_manager_language : 'english');
@@ -66,6 +107,26 @@ foreach (array('results_none', 'search_canceled', 'label_string_search', 'label_
 $options['js_lang'] = json_encode($df_js_lang, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
 
+
+// Date picker views (js/vlaCal.v2): requested through the module and not by calling
+// js/vlaCal.v2/inc/*.php directly, because Evolution 3 forbids running PHP files under
+// assets/ (.htaccess: RewriteRule ^assets/.*\.php$ - [F]).
+if (isset($_POST['checkform']) && $_POST['checkform'] === 'ajax_calendar') {
+    if (!function_exists('dfRenderCalendar')) {
+        function dfRenderCalendar($view, $lang)
+        {
+            $views = array('base', 'month', 'year', 'decade');
+            if (!in_array($view, $views, true)) return '';
+            // the calendar scripts read the language from $_POST['lang']
+            $_POST['lang'] = $lang;
+            ob_start();
+            include(DF_BASE_PATH . 'js/vlaCal.v2/inc/' . $view . '.php');
+            return ob_get_clean();
+        }
+    }
+    echo dfRenderCalendar(isset($_POST['view']) ? (string)$_POST['view'] : '', $df_js_lang['cal_lang']);
+    return;
+}
 
 // load text direction as seen in Doc manager
 if (isset($modx->config['manager_direction'])) $dir = ($modx->config['manager_direction'] == 'rtl' ? 'dir="rtl"' : '');
@@ -277,7 +338,6 @@ $_SESSION['docfinder_entries_100'] = $searchOptions['entries_100'];
 $_SESSION['docfinder_entries_All'] = $searchOptions['entries_All'];
 
 $_SESSION['docfinder_string'] = $search['string'];
-if (!isset($_style) || !is_array($_style)) $_style = array();
 $_SESSION['docfinder_parents'] = $search['parents'];
 
 // session vars: history
@@ -302,7 +362,7 @@ switch ($checkform) {
         $chunkie->setTpl(printResultTabs($search, $searchOptions, $searchPlacesArray));
         $chunkie->setPlaceholder('lang', $_lang, 'module');
         $chunkie->setPlaceholder('options', $options, 'module');
-        $chunkie->setPlaceholder('icon', $_style, 'module');
+        $chunkie->setPlaceholder('icon', $df_icons, 'module');
         $chunkie->prepareTemplate('', array(), 'module');
         $output = $chunkie->process('module');
         break;
@@ -311,7 +371,7 @@ switch ($checkform) {
         $chunkie->setTpl($history['search']);
         $chunkie->setPlaceholder('lang', $_lang, 'module');
         $chunkie->setPlaceholder('options', $options, 'module');
-        $chunkie->setPlaceholder('icon', $_style, 'module');
+        $chunkie->setPlaceholder('icon', $df_icons, 'module');
         $chunkie->prepareTemplate('', array(), 'module');
         $output = $chunkie->process('module');
         break;
@@ -320,7 +380,7 @@ switch ($checkform) {
         $chunkie->setTpl($history['replace']);
         $chunkie->setPlaceholder('lang', $_lang, 'module');
         $chunkie->setPlaceholder('options', $options, 'module');
-        $chunkie->setPlaceholder('icon', $_style, 'module');
+        $chunkie->setPlaceholder('icon', $df_icons, 'module');
         $chunkie->prepareTemplate('', array(), 'module');
         $output = $chunkie->process('module');
         break;
@@ -331,7 +391,7 @@ switch ($checkform) {
         $chunkie->setPlaceholder('history', $history, 'module');
         $chunkie->setPlaceholder('lang', $_lang, 'module');
         $chunkie->setPlaceholder('options', $options, 'module');
-        $chunkie->setPlaceholder('icon', $_style, 'module');
+        $chunkie->setPlaceholder('icon', $df_icons, 'module');
 
         $chunkie->setTpl($chunkie->getTemplateChunk('@FILE templates/module.template.html'));
         $chunkie->prepareTemplate('', array(), 'module');
@@ -339,4 +399,4 @@ switch ($checkform) {
         break;
 }
 echo $output;
-?>
+?>

@@ -6,7 +6,7 @@
         Ajax powered search and replace for the manager.
 
   Version:
-        1.8.3
+        1.9
 
   Created by:
 	    Bogdan Günther (http://www.medianotions.de - bg@medianotions.de)
@@ -39,7 +39,7 @@
 
 	2. Open the Modules > Manage Modules in the manager.
 
-	3. Create a new module called Doc Finder 1.8.3.
+	3. Create a new module called Doc Finder 1.9.
 
 	4. Insert 
 		
@@ -66,9 +66,22 @@
 :: Changelog:
 ---------------------------------------------------------------
 
-	08-Dec-26 (1.8.3) by Nicola1971
+	08-Dec-26 (1.9) by Nicola1971
+	- Evolution 3.x compatibility (tested with the 3.5 manager theme):
+	  CSRF token on every module request (3.5.8+ rejects a=112 without
+	  it), language codes (it, en, de...) mapped to the language files,
+	  lang attribute from the lang_code setting
+	- Icons: Font Awesome classes instead of the manager $_style keys
+	  (not available in Evolution 3), same look in 1.4 and 3.x
+	- Date picker requested through the module: Evolution 3 forbids PHP
+	  files under assets/; js/vlaCal.v2/inc/*.php can no longer be called
+	  directly
 	- Edit and info links open in a new manager tab (target="main"):
 	  the search results are kept
+	- Fix: "replaced with" was always shown after a search (the script
+	  that hides it was never run)
+	- CSS and JavaScript files loaded with ?v=<version>: after an update the
+	  browser does not keep using the old files
 
 	18-Nov-26 (1.8.2) by Nicola1971
 	- Help icons and tooltips as in the Evolution 1.4 manager

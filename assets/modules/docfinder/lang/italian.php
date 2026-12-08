@@ -86,14 +86,14 @@ $_lang['resource_options'] = 'Opzioni degli elementi';
 $_lang['date_options'] = 'Opzioni delle date';
 $_lang['all'] = 'Tutti';
 $_lang['number_of_entries'] = 'Risultati da mostrare';
-$_lang['form_no_results'] = '<span id="results_info">Nessun</span> risultato';
+$_lang['form_no_results'] = '<span id="results_info">0</span> risultati';
 $_lang['form_search_for'] = '<span id="results_string">per &ldquo;<strong id="search_string"></strong>&rdquo;</span>';
 $_lang['form_replace_with'] = '<span id="replace_info">sostituito con &ldquo;<strong id="replace_string"></strong>&rdquo;</span>';
 $_lang['form_time'] = '<span id="time_info">(<span id="time">&ndash;</span> secondi)</span>';
 $_lang['cancel_search'] = 'Annulla la ricerca';
 
 // testi usati dal JavaScript (js/functions.js) e dai risultati AJAX
-$_lang['results_none'] = 'Nessun';
+$_lang['results_none'] = '0';
 $_lang['search_canceled'] = 'Ricerca annullata.';
 $_lang['label_string_search'] = 'Cerca';
 $_lang['label_regexp_search'] = 'Cerca (regex)';

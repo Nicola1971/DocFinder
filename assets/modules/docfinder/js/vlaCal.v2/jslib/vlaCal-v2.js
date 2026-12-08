@@ -8,6 +8,8 @@ var vlaCalendar = new Class({
 	'twoDigitYear': false,
 	'filePath': 'inc/',
 	'lang': '',
+	'moduleUrl': '',
+	'token': '',
 	
 	'style': '',
 	
@@ -78,7 +80,10 @@ var vlaCalendar = new Class({
 		if(!this.loading) {
 			this.loading = true;
 			//if(this.arrowLeft) this.resetArrows();
-			new Ajax( this.filePath + _url + '.php',
+			// DocFinder: through the module (moduleUrl) when set, otherwise the original inc/*.php
+			var _target = this.moduleUrl ? this.moduleUrl : this.filePath + _url + '.php';
+			if (this.moduleUrl) _pars = 'checkform=ajax_calendar&view=' + _url + (this.token ? '&_token=' + encodeURIComponent(this.token) : '') + (_pars ? '&' + _pars : '');
+			new Ajax( _target,
 					  { method: 'post',
 						update: _id ? _id : this.tempLoader,
 						data: _pars + '&picker=' + (this.picker ? 1 : 0) + '&startMonday=' + (this.startMonday ? 1 : 0) + '&leadingZero=' + (this.leadingZero ? 1 : 0)

@@ -23,6 +23,17 @@
 
 // define global parameters
 var ajaxRequest, delay, timer, oldSearchstring;
+
+// URL of the module (form action, with the CSRF token on Evolution 3)
+function dfModuleUrl() {
+    return $('docfinder') ? $('docfinder').getProperty('action').replace(/&amp;/g, '&') : window.location.href;
+}
+
+// CSRF token of the manager (Evolution 3), empty on Evolution 1.x
+function dfToken() {
+    var field = $('docfinder') ? $('docfinder').getElement('input[name=_token]') : null;
+    return field ? field.value : '';
+}
 var time = 0;
 
 window.addEvent('load', function () {
@@ -37,6 +48,8 @@ window.addEvent('load', function () {
         separator: '-',
         startMonday: (df_lang.cal_start_monday == '1'),
         lang: df_lang.cal_lang,
+        moduleUrl: dfModuleUrl(),
+        token: dfToken(),
         filePath: module_url + 'js/vlaCal.v2/inc/'
     });
 
@@ -46,6 +59,8 @@ window.addEvent('load', function () {
         separator: '-',
         startMonday: (df_lang.cal_start_monday == '1'),
         lang: df_lang.cal_lang,
+        moduleUrl: dfModuleUrl(),
+        token: dfToken(),
         filePath: module_url + 'js/vlaCal.v2/inc/'
     });
 
@@ -55,6 +70,8 @@ window.addEvent('load', function () {
         separator: '-',
         startMonday: (df_lang.cal_start_monday == '1'),
         lang: df_lang.cal_lang,
+        moduleUrl: dfModuleUrl(),
+        token: dfToken(),
         filePath: module_url + 'js/vlaCal.v2/inc/'
     });
 
@@ -64,6 +81,8 @@ window.addEvent('load', function () {
         separator: '-',
         startMonday: (df_lang.cal_start_monday == '1'),
         lang: df_lang.cal_lang,
+        moduleUrl: dfModuleUrl(),
+        token: dfToken(),
         filePath: module_url + 'js/vlaCal.v2/inc/'
     });
 
@@ -228,9 +247,11 @@ var startAjaxSearch = function () {
 function updateSearchHistory(type) {
     // set recognition for AJAX mode
     var querystring = "checkform=ajax_get_" + type + "History";
+    // Evolution 3: CSRF token of the manager (hidden field written by the module)
+    if (dfToken()) querystring += "&_token=" + encodeURIComponent(dfToken());
 
     // get update via AJAX
-    historyAjaxUpdate = new Ajax(window.location.href, {
+    historyAjaxUpdate = new Ajax(dfModuleUrl(), {
         method: 'post',
         update: $(type + '_history_box'),
         autoCancel: true,

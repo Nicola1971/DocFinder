@@ -148,7 +148,7 @@ form#docfinder img.help {
     cursor: help;
 }
 
-/* help icons: Font Awesome class from $_style['icons_tooltip'], text in data-tooltip */
+/* help icons: Font Awesome, text in data-tooltip */
 form#docfinder i.help {
     margin-left: 4px;
     margin-right: 5px;
@@ -157,9 +157,32 @@ form#docfinder i.help {
     cursor: help;
 }
 
-/* type icons in the results: Font Awesome HTML from $_style['tree_*'] */
-#results_container td.type i.fa {
+/* clear date icons */
+form#docfinder i.icon.delete {
+    margin-left: 4px;
+    margin-right: 8px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+form#docfinder i.icon.delete:hover {
+    opacity: 1;
+}
+
+/* type and function icons in the results */
+#results_container td.type i.fa,
+#results_container td.functions i.fa {
     font-size: 1rem;
+}
+
+#results_container td.functions a {
+    margin-right: 4px;
+}
+
+#ajax_load_indicator a i.fa {
+    margin-right: 3px;
 }
 
 /* @end */
@@ -201,13 +224,13 @@ form#docfinder #submit {
 }
 
 form#docfinder div.submit_passive a,
-form#docfinder div.submit_passive a img {
+form#docfinder div.submit_passive a i {
     opacity: 0.5;
     filter: Alpha(opacity=50);
 }
 
 form#docfinder div.submit_active a,
-form#docfinder div.submit_active a img {
+form#docfinder div.submit_active a i {
     opacity: 1.0;
     filter: Alpha(opacity=100);
 }

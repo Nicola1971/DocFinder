@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="media/style/[+options.theme+]/style.css"/>
 
     <!-- loading Doc Finder CSS -->
-    <link rel="stylesheet" type="text/css" href="../[+options.module_url+]css/docfinder.css"/>
+    <link rel="stylesheet" type="text/css" href="../[+options.module_url+]css/docfinder.css?v=[+options.moduleversion+]"/>
 
     <!-- global settings -->
     <script type="text/javascript">
@@ -21,40 +21,41 @@
     </script>
 
     <!-- Mootools JS Framework (http://www.mootools.net) -->
-    <script src="../[+options.module_url+]js/mootools-1.12.js" type="text/javascript"></script>
+    <script src="../[+options.module_url+]js/mootools-1.12.js?v=[+options.moduleversion+]" type="text/javascript"></script>
 
     <!-- loading Doc Finder JS functions -->
-    <script type="text/javascript" src="../[+options.module_url+]js/functions.js"></script>
+    <script type="text/javascript" src="../[+options.module_url+]js/functions.js?v=[+options.moduleversion+]"></script>
 
     <!-- loading modified tab script -->
-    <script type="text/javascript" src="../[+options.module_url+]js/tabpane.js"></script>
+    <script type="text/javascript" src="../[+options.module_url+]js/tabpane.js?v=[+options.moduleversion+]"></script>
 
     <!-- loading sortable table script by phatfusion (http://www.phatfusion.net) -->
-    <script type="text/javascript" src="../[+options.module_url+]js/sortableTable/sortableTable.js"></script>
+    <script type="text/javascript" src="../[+options.module_url+]js/sortableTable/sortableTable.js?v=[+options.moduleversion+]"></script>
 
     <!-- loading Vista-like Ajax Calendar script by R. Schoo (http://www.base86.com) -->
-    <script type="text/javascript" src="../[+options.module_url+]js/vlaCal.v2/jslib/vlaCal-v2.js"></script>
+    <script type="text/javascript" src="../[+options.module_url+]js/vlaCal.v2/jslib/vlaCal-v2.js?v=[+options.moduleversion+]"></script>
 
     <!-- tooltips as in the Evolution 1.4 manager (evo.tooltips) -->
-    <script type="text/javascript" src="../[+options.module_url+]js/tooltips.js"></script>
-    <link type="text/css" media="screen" href="../[+options.module_url+]js/vlaCal.v2/styles/vlaCal-v2.css" rel="stylesheet"/>
-    <link type="text/css" media="screen" href="../[+options.module_url+]js/vlaCal.v2/styles/vlaCal-v2-apple_widget.css" rel="stylesheet"/>
+    <script type="text/javascript" src="../[+options.module_url+]js/tooltips.js?v=[+options.moduleversion+]"></script>
+    <link type="text/css" media="screen" href="../[+options.module_url+]js/vlaCal.v2/styles/vlaCal-v2.css?v=[+options.moduleversion+]" rel="stylesheet"/>
+    <link type="text/css" media="screen" href="../[+options.module_url+]js/vlaCal.v2/styles/vlaCal-v2-apple_widget.css?v=[+options.moduleversion+]" rel="stylesheet"/>
 </head>
 
 <body>
-<form action="index.php?a=112&amp;id=[+options.module_id+]" method="post" target="main" id="docfinder" name="docfinder">
+<form action="index.php?a=112&amp;id=[+options.module_id+][+options.csrf_query+]" method="post" target="main" id="docfinder" name="docfinder">
+[+options.csrf_field+]
 
 <!-- headline -->
 <h1>[+lang.modulename+] [+options.moduleversion+]</h1>
 
 <div id="actions">
     <ul class="actionButtons">
-        <li id="Button1"><a href="index.php?a=112&amp;id=[+options.module_id+]">
-            <img src="[+icon.icons_refresh+]" alt="[+lang.reload+]"/>
+        <li id="Button1"><a href="index.php?a=112&amp;id=[+options.module_id+][+options.csrf_query+]">
+            <i class="[+icon.reload+]"></i>
             [+lang.reload+]
         </a></li>
         <li id="Button2"><a href="index.php?a=106">
-            <img src="[+icon.icons_close+]" alt="[+lang.close_button+]"/>
+            <i class="[+icon.close+]"></i>
             [+lang.close_button+]
         </a></li>
     </ul>
@@ -83,7 +84,7 @@
                 <input type="text" class="text" name="searchstring" id="searchstring" value="[+search_options.search+]" onkeyup="triggerSubmitButtons();"/>
 
                 <!-- help button search -->
-                <i class="[+icon.icons_tooltip+] help" data-tooltip="[+lang.help_search+]"></i>
+                <i class="[+icon.tooltip+] help" data-tooltip="[+lang.help_search+]"></i>
 
                 <!-- search history -->
                 <span id="search_history_box">[+history.search+]</span>
@@ -103,7 +104,7 @@
                 <input type="hidden" name="replace_mode" id="replace_mode" value=""/>
 
                 <!-- help button replace -->
-                <i class="[+icon.icons_tooltip+] help" data-tooltip="[+lang.help_replace+]"></i>
+                <i class="[+icon.tooltip+] help" data-tooltip="[+lang.help_replace+]"></i>
 
                 <!-- replace history -->
                 <span id="replace_history_box">[+history.replace+]</span>
@@ -134,7 +135,7 @@
                 <label><input type="checkbox" class="checkbox" name="sortable_tables" id="sortable_tables" [+search_options.sortable_tables+] />[+lang.sortable_tables+]</label>
 
                 <!-- help sortable tables -->
-                <i class="[+icon.icons_tooltip+] help" data-tooltip="[+lang.help_sortable_tables+]"></i>
+                <i class="[+icon.tooltip+] help" data-tooltip="[+lang.help_sortable_tables+]"></i>
             </p>
 
             <script type="text/javascript">
@@ -153,7 +154,7 @@
                 <input type="text" class="text" name="parents" id="parents" value="[+search_options.parents+]"/>
 
                 <!-- help button -->
-                <i class="[+icon.icons_tooltip+] help" data-tooltip="[+lang.help_parent_ids+]"></i>
+                <i class="[+icon.tooltip+] help" data-tooltip="[+lang.help_parent_ids+]"></i>
             </p>
 
             <!-- search in -->
@@ -205,24 +206,24 @@
             <p class="date_range createdon">
                 <label for="createdon_start" class="text_label">[+lang.created_between+]:</label>
                 <input type="text" class="text" name="createdon_start" id="createdon_start" value="[+search_options.createdon_start+]"/>
-                <img src="[+icon.icons_delete+]" alt="[+lang.clear_date+]" class="icon delete" onclick="$('createdon_start').value='';"/>
+                <i class="[+icon.clear+] icon delete" title="[+lang.clear_date+]" onclick="$('createdon_start').value='';"></i>
                 <input type="text" class="text" name="createdon_end" id="createdon_end" value="[+search_options.createdon_end+]"/>
-                <img src="[+icon.icons_delete+]" alt="[+lang.clear_date+]" class="icon delete" onclick="$('createdon_end').value='';"/>
+                <i class="[+icon.clear+] icon delete" title="[+lang.clear_date+]" onclick="$('createdon_end').value='';"></i>
 
                 <!-- help button replace -->
-                <i class="[+icon.icons_tooltip+] help" data-tooltip="[+lang.help_creation_date_range+]"></i>
+                <i class="[+icon.tooltip+] help" data-tooltip="[+lang.help_creation_date_range+]"></i>
             </p>
 
             <!-- date range edited on -->
             <p class="date_range editedon">
                 <label for="editedon_start" class="text_label">[+lang.edited_between+]:</label>
                 <input type="text" class="text" name="editedon_start" id="editedon_start" value="[+search_options.editedon_start+]"/>
-                <img src="[+icon.icons_delete+]" alt="[+lang.clear_date+]" class="icon delete" onclick="$('editedon_start').value='';"/>
+                <i class="[+icon.clear+] icon delete" title="[+lang.clear_date+]" onclick="$('editedon_start').value='';"></i>
                 <input type="text" class="text" name="editedon_end" id="editedon_end" value="[+search_options.editedon_end+]"/>
-                <img src="[+icon.icons_delete+]" alt="[+lang.clear_date+]" class="icon delete" onclick="$('editedon_end').value='';"/>
+                <i class="[+icon.clear+] icon delete" title="[+lang.clear_date+]" onclick="$('editedon_end').value='';"></i>
 
                 <!-- help button replace -->
-                <i class="[+icon.icons_tooltip+] help" data-tooltip="[+lang.help_edited_date_range+]"></i>
+                <i class="[+icon.tooltip+] help" data-tooltip="[+lang.help_edited_date_range+]"></i>
             </p>
 
             <script type="text/javascript">
@@ -238,8 +239,8 @@
     <ul class="actionButtons">
         <!-- search submit button-->
         <li>
-            <a href="index.php?a=112&amp;id=[+options.module_id+]" class="primary"id="submit_search">
-                <img src="[+icon.icons_save+]" class="go" alt="[+lang.search_button_hint+]"/>
+            <a href="index.php?a=112&amp;id=[+options.module_id+][+options.csrf_query+]" class="primary" id="submit_search" title="[+lang.search_button_hint+]">
+                <i class="[+icon.search+] go"></i>
                 [+lang.search+]
                 <input type="submit" value="[+lang.search+]"/>
             </a>
@@ -247,8 +248,8 @@
 
         <!-- replace submit button-->
         <li>
-            <a href="index.php?a=112&amp;id=[+options.module_id+]" id="submit_replace">
-                <img src="[+icon.icons_save+]" class="replace" alt="[+lang.search_button_hint+]"/>
+            <a href="index.php?a=112&amp;id=[+options.module_id+][+options.csrf_query+]" id="submit_replace">
+                <i class="[+icon.replace+] replace"></i>
                 [+lang.replace+]
             </a>
         </li>
@@ -284,7 +285,7 @@
         <div id="ajax_load_indicator">
             <img src="../[+options.module_url+]images/ajax-loader.gif" width="220" height="19" alt="Ajax Loader" class="ajax_loader"/>
             <span>[+lang.searching+]</span>
-            <a href="#" id="cancel_search" title="[+lang.cancel_search+]"><img src="[+icon.icons_delete+]" alt="[+lang.cancel_search+]"/> [+lang.cancel_search+]</a>
+            <a href="#" id="cancel_search" title="[+lang.cancel_search+]"><i class="[+icon.cancel+]"></i> [+lang.cancel_search+]</a>
         </div>
 
         <!-- AJAX results container -->

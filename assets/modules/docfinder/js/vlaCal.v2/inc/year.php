@@ -1,5 +1,6 @@
+<?php if (!defined('IN_MANAGER_MODE')) { http_response_code(403); exit; } ?>
 <?php
-	include_once("vars.php");
+	include_once(dirname(__FILE__) . '/vars.php');
 	
 	$ts 		= vlaCalInt("ts", time());
 	

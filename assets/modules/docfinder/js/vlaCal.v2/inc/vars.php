@@ -1,3 +1,4 @@
+<?php if (!defined('IN_MANAGER_MODE')) { http_response_code(403); exit; } ?>
 <?php
 	// Labels of the date picker, read from the DocFinder language files
 	// (lang/english.php first, then the manager language passed by vlaCal-v2.js).

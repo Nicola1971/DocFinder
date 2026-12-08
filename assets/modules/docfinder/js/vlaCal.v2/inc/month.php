@@ -1,5 +1,6 @@
+<?php if (!defined('IN_MANAGER_MODE')) { http_response_code(403); exit; } ?>
 <?php
-	include_once('vars.php');
+	include_once(dirname(__FILE__) . '/vars.php');
 	
 	$start_monday	= vlaCalPost('startMonday') == '1';
 	$picker			= vlaCalPost('picker') == '1';

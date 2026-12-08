@@ -121,10 +121,10 @@ function printResultTabs($search, $searchOptions, $searchPlacesArray)
             </script>';
     } else {
         $output .= '
-        <script type = "text/javascript">
+        <script type="text/javascript">
             // show replace info
-            $("replace_info") . setStyles("display: none;");
-        </script >';
+            $("replace_info").setStyles("display: none;");
+        </script>';
     }
     return $output;
 }
@@ -191,9 +191,9 @@ function printResultTables($area, $search, $searchOptions, $results, $searchPlac
 
                     // check document type
                     if ($modx->getDocumentChildren($searchResults['id'])) {
-                        $iconName = "[+icon.tree_folder_new+]";
+                        $iconName = '<i class="[+icon.folder+]"></i>';
                     } else {
-                        $iconName = "[+icon.tree_page+]";
+                        $iconName = '<i class="[+icon.page+]"></i>';
                     }
 
                     // output result
@@ -217,9 +217,9 @@ function printResultTables($area, $search, $searchOptions, $results, $searchPlac
                     }
                     $output .= '
                         <td class="functions">
-                            <a href="' . $urlEdit . '" target="main" title="[+lang.edit+]"><img src="[+icon.icons_save+]" alt="[+lang.edit+]"/></a>
-                            <a href="' . $urlInfo . '" target="main" title="[+lang.info+]"><img src="[+icon.icons_information+]" alt="[+lang.info+]"/></a>
-                            <a href="' . $urlOpen . '" title="[+lang.preview+]" target="_blank"><img src="[+icon.icons_preview_resource+]" alt="[+lang.preview+]"/></a>
+                            <a href="' . $urlEdit . '" target="main" title="[+lang.edit+]"><i class="[+icon.edit+]"></i></a>
+                            <a href="' . $urlInfo . '" target="main" title="[+lang.info+]"><i class="[+icon.info+]"></i></a>
+                            <a href="' . $urlOpen . '" title="[+lang.preview+]" target="_blank"><i class="[+icon.preview+]"></i></a>
                         </td>
                     </tr>';
 
@@ -305,7 +305,7 @@ function printResultTables($area, $search, $searchOptions, $results, $searchPlac
                     }
                     $output .= '
                         <td class="functions">
-                            <a href="' . $urlEdit . '" target="main" title="[+lang.edit+]"><img src="[+icon.icons_save+]" alt="[+lang.edit+]"/></a>
+                            <a href="' . $urlEdit . '" target="main" title="[+lang.edit+]"><i class="[+icon.edit+]"></i></a>
                         </td>
                     </tr>';
 
@@ -413,11 +413,11 @@ function printResultTables($area, $search, $searchOptions, $results, $searchPlac
                         }
                         $output .= '
                             <td class="functions">
-                                <a href="' . $urlEdit . '" target="main" title="[+lang.edit+]"><img src="[+icon.icons_save+]" alt="[+lang.edit+]"/></a>';
+                                <a href="' . $urlEdit . '" target="main" title="[+lang.edit+]"><i class="[+icon.edit+]"></i></a>';
                         if ($section['id'] == "DocAndTVV") {
                             $output .= '
-                                <a href="' . $urlInfo . '" target="main" title="[+lang.info+]"><img src="[+icon.icons_information+]" alt="[+lang.info+]"/></a>
-                                <a href="' . $urlOpen . '" title="[+lang.preview+]" target="_blank"><img src="[+icon.icons_preview_resource+]" alt="[+lang.preview+]"/></a>';
+                                <a href="' . $urlInfo . '" target="main" title="[+lang.info+]"><i class="[+icon.info+]"></i></a>
+                                <a href="' . $urlOpen . '" title="[+lang.preview+]" target="_blank"><i class="[+icon.preview+]"></i></a>';
                         }
                         $output .= '
                             </td>
