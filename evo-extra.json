@@ -1,0 +1,9 @@
+{
+  "name": "Doc Finder",
+  "type": "module",
+  "name_in_evo": "Doc Finder",
+  "category": "Manager",
+  "description": "DocFinder 1.9 - Ajax powered search and replace for the Evolution 1.4x and 3.x manager",
+  "author": "Nicola1971, bogdanio",
+  "image": "assets/modules/myextras/thumb.webp"
+}
