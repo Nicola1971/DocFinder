@@ -10,7 +10,9 @@
 
   Created by:
 	    Bogdan Günther (http://www.medianotions.de - bg@medianotions.de)
-
+		
+  Updated by:
+	    Nicola1971
 
 ----------------------------------------------------------------
 :: Description
@@ -30,37 +32,6 @@
 
   GNU General Public License (GPL - http://www.gnu.org/copyleft/gpl.html)
 
-
------------------------------------------------------------------
-:: Installation:
------------------------------------------------------------------
-
-	1. Copy the folder docfinder to /assets/modules/.
-
-	2. Open the Modules > Manage Modules in the manager.
-
-	3. Create a new module called Doc Finder 1.9.
-
-	4. Insert 
-		
-			include(MODX_BASE_PATH . 'assets/modules/docfinder/docfinder.module.php');
-		
-		as module code.
-
-	5. Save the new Doc Finder module.
-
-	6. Reload the manager to make Doc Finder appear in the modules section.
-
-
-----------------------------------------------------------------
-:: Live demo:
-----------------------------------------------------------------
-
-	Try the life demo at trymodx.com:
-
-	URL:   http://docfinder.trymodx.com/manager/
-	Login: demo_user / demo_user
- 
 
 ---------------------------------------------------------------
 :: Changelog:
