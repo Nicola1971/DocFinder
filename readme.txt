@@ -18,7 +18,7 @@
 :: Description
 ----------------------------------------------------------------
 
-	At some point big MODx sites are difficult to handle with 
+	At some point big EVO sites are difficult to handle with 
 	the document tree in the manager. Or you just want to check 
 	all the documents of your site containing a specific text?
 
